@@ -1,7 +1,15 @@
 import http from "k6/http";
 import { check, sleep } from "k6";
 
-export const options = { vus: 5, duration: "15s" };
+export const options = {
+  vus: 5,
+  duration: "15s",
+  // Permissive thresholds: they make k6 report p95 per endpoint; the gate against the baseline runs in CI.
+  thresholds: {
+    "http_req_duration{name:get_payment}": ["p(95)<5000"],
+    "http_req_duration{name:transfer}": ["p(95)<5000"],
+  },
+};
 
 const BASE = __ENV.BASE_URL || "http://localhost:3000";
 
