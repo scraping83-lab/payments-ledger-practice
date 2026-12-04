@@ -1,0 +1,28 @@
+name: Performance gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: npm test
+      - name: Start the API
+        run: node src/server.mjs &
+      - run: sleep 2 && curl --fail http://localhost:3000/health
+      - uses: grafana/setup-k6-action@v1
+      - name: Run the load test
+        run: k6 run --summary-export perf/summary.json test/load.js
+      - name: Compare against the baseline
+        run: node perf/compare.mjs

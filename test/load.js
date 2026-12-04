@@ -1,0 +1,18 @@
+import http from "k6/http";
+import { check, sleep } from "k6";
+
+export const options = { vus: 5, duration: "15s" };
+
+const BASE = __ENV.BASE_URL || "http://localhost:3000";
+
+export default function () {
+  const got = http.get(`${BASE}/payments/42`, { tags: { name: "get_payment" } });
+  check(got, { "lookup ok": (r) => r.status === 200 });
+  const sent = http.post(
+    `${BASE}/payments/transfer`,
+    JSON.stringify({ from: 1, to: 2, amount: 25 }),
+    { tags: { name: "transfer" }, headers: { "content-type": "application/json" } },
+  );
+  check(sent, { "transfer ok": (r) => r.status === 201 });
+  sleep(0.2);
+}

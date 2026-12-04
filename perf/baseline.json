@@ -1,0 +1,7 @@
+{
+  "threshold": 1.2,
+  "endpoints": {
+    "get_payment": { "p95_ms": 60 },
+    "transfer": { "p95_ms": 80 }
+  }
+}
