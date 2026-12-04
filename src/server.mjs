@@ -33,6 +33,7 @@ export function createApp() {
       // Settlement work: a small deterministic CPU loop, no I/O.
       let checksum = 0;
       for (let i = 0; i < 20000; i++) checksum = (checksum * 31 + i) % 1000003;
+      await new Promise((resolve) => setTimeout(resolve, 400));
       const id = ledger.size + 100;
       ledger.set(id, { id, from, to, amount, status: "settled", checksum });
       return json(response, 201, { id, status: "settled" });
