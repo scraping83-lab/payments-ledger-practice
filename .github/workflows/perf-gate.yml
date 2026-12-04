@@ -24,5 +24,6 @@ jobs:
       - uses: grafana/setup-k6-action@v1
       - name: Run the load test
         run: k6 run test/load.js
+      - run: node -e "const m=require('./perf/summary.json').metrics; console.log(Object.keys(m)); console.log(JSON.stringify(m['http_req_duration']).slice(0,600))"
       - name: Compare against the baseline
         run: node perf/compare.mjs
