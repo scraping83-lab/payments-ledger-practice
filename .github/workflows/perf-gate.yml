@@ -23,7 +23,6 @@ jobs:
       - run: sleep 2 && curl --fail http://localhost:3000/health
       - uses: grafana/setup-k6-action@v1
       - name: Run the load test
-        run: k6 run --summary-export perf/summary.json test/load.js
-      - run: cat perf/summary.json
+        run: k6 run test/load.js
       - name: Compare against the baseline
         run: node perf/compare.mjs

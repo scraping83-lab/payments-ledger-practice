@@ -16,3 +16,7 @@ export default function () {
   check(sent, { "transfer ok": (r) => r.status === 201 });
   sleep(0.2);
 }
+
+export function handleSummary(data) {
+  return { "perf/summary.json": JSON.stringify({ metrics: data.metrics }) };
+}
